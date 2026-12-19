@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>慈濟大學數位導航志工團｜跨越第二道數位鴻溝</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #cbd5e1; --accent: #38bdf8; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    .hero, .box { background: var(--card); border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+    h1 { margin: 8px 0 12px; font-size: 2rem; }
+    .tag { color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .item { background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 12px; }
+    label { display: block; margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
+    input, select, textarea, button { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: var(--text); }
+    button { background: var(--accent); color: #0f172a; font-weight: 700; border: none; cursor: pointer; margin-top: 16px; }
+    pre { white-space: pre-wrap; background: #020617; padding: 16px; border-radius: 10px; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag">TCU USR // 跨越螢幕・連結生活</div>
+      <h1>慈濟大學數位導航志工團｜跨越第二道數位鴻溝</h1>
+      <p>平板有了，然後呢？我們走入學校與社區，陪伴長者、小孩、家長與老師跨越「第二道數位鴻溝」，聚焦思辨、自律與賦權。</p>
+    </section>
+
+    <section class="box">
+      <h2>四大教學方案</h2>
+      <div class="grid">
+        <div class="item"><strong>長者・社區樂齡</strong><p>一對一「數位孫子」陪伴，掛號、公車、視訊與防詐查核。</p></div>
+        <div class="item"><strong>小孩・國小國中</strong><p>偵探遊戲破解演算法，從被動觀看轉為數位創作。</p></div>
+        <div class="item"><strong>家長・親子教養</strong><p>以親子數位契約取代沒收手機，理解常用 App。</p></div>
+        <div class="item"><strong>老師・校園協同</strong><p>Z 世代趨勢與 108 課綱素養短講協作。</p></div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>課程合作邀約單產生器</h2>
+      <label>單位或學校名稱 <input id="org" placeholder="例：花蓮縣〇〇國小／〇〇社區關懷據點" /></label>
+      <label>期望對象
+        <select id="target">
+          <option>長者</option>
+          <option>小孩</option>
+          <option>家長</option>
+          <option>老師</option>
+        </select>
+      </label>
+      <label>預估人數 <input id="count" type="number" value="30" min="10" max="150" /></label>
+      <label>補充備註 <textarea id="note" rows="2" placeholder="例：希望加強健康謠言分辨與網路掛號"></textarea></label>
+      <button type="button" onclick="gen()">產生邀約摘要</button>
+      <pre id="out">請填寫上方欄位後按「產生邀約摘要」。</pre>
+    </section>
+  </div>
+  <script>
+    function gen() {
+      const org = document.getElementById('org').value || '（未填寫）';
+      const target = document.getElementById('target').value;
+      const count = document.getElementById('count').value || 30;
+      const note = document.getElementById('note').value || '無';
+      document.getElementById('out').textContent =
+        `合作單位：${org}\n授課對象：${target}\n預估人數：約 ${count} 人\n備註：${note}\n聯繫窗口：慈濟大學服務學習組（請替換為正式信箱）`;
+    }
+  </script>
+</body>
+</html>
